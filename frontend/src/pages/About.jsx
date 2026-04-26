@@ -5,15 +5,6 @@ import { FaPlay, FaTimes } from "react-icons/fa";
 
 const About = () => {
   const [showVideo, setShowVideo] = useState(false);
-  const [index, setIndex] = useState(0);
-
-  // Auto slide
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % teamData.length);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, []);
 
   const skills = [
     { label: "Office plants", value: 80 },
@@ -65,16 +56,6 @@ const About = () => {
 
   const teamData = [
     {
-      name: "Aadit Soni",
-      role: "Design & Marketing",
-      img: "/Aadit-Soni.png",
-    },
-    {
-      name: "Hemali Chavda",
-      role: "Branding & Communication",
-      img: "/Hemali-Chavda.png",
-    },
-    {
       name: "Krutagna Tandel",
       role: "Operations & Strategy, Finance",
       img: "/Krutagna-Tandel.png",
@@ -85,9 +66,14 @@ const About = () => {
       img: "/Vidhi-Bhanushali.png",
     },
     {
-      name: "Jainam Pokal",
-      role: "Website Developer",
-      img: "/Jainam-Pokal.jpg",
+      name: "Aadit Soni",
+      role: "Design & Marketing",
+      img: "/Aadit-Soni.png",
+    },
+    {
+      name: "Hemali Chavda",
+      role: "Branding & Communication",
+      img: "/Hemali-Chavda.png",
     },
   ];
 
@@ -174,14 +160,6 @@ const About = () => {
                 ))}
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="about-mission-area">
-        <div className="container">
-          <div className="row align-items-center g-4 gap-lg-5">
-            <About></About>
           </div>
         </div>
       </section>
@@ -327,10 +305,6 @@ const About = () => {
           <div className="overflow-hidden">
             <div
               className="d-flex transition"
-              style={{
-                transform: `translateX(-${index * 25}%)`,
-                transition: "0.5s ease",
-              }}
             >
               {[...teamData, ...teamData].map((member, i) => (
                 <div className="col-6 col-md-3 px-2" key={i}>
@@ -358,23 +332,6 @@ const About = () => {
                 </div>
               ))}
             </div>
-          </div>
-
-          {/* DOTS */}
-          <div className="mt-4 d-flex justify-content-center gap-2">
-            {teamData.map((_, i) => (
-              <span
-                key={i}
-                onClick={() => setIndex(i)}
-                style={{
-                  width: "10px",
-                  height: "10px",
-                  borderRadius: "50%",
-                  background: index === i ? "#14532d" : "#ccc",
-                  cursor: "pointer",
-                }}
-              ></span>
-            ))}
           </div>
         </div>
       </div>

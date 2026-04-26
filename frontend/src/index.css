@@ -1542,3 +1542,19 @@
   display: block;
   border-radius: 12px;
 }
+
+.card-title{
+  color: var(--bb-dark-olive);
+}
+
+.card-text{
+  color: var(--bb-dark-olive);
+}
+
+.heading{
+  color: var(--bb-dark-olive);
+}
+
+.sub-heading{
+  color: var(--bb-dark-olive);
+}

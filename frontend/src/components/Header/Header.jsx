@@ -1,36 +1,31 @@
 import React, { useEffect, useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import logo from "../../assets/logo.png";
 
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  const navigate = useNavigate();
   const location = useLocation();
 
-  /* 🔹 Header background on scroll */
+  /* Header background on scroll */
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  /* 🔥 MAIN FIX: route change → always go to top */
+  /* Route change → always go to top */
   useEffect(() => {
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: "instant", // smooth bhi kar sakte ho
+      behavior: "auto",
     });
   }, [location.pathname]);
 
   const isActive = (path) => location.pathname === path;
-
-  const handleNav = (path) => {
-    navigate(path);
-    setOpen(false);
-  };
 
   return (
     <header className={`bb-header ${scrolled ? "scrolled" : ""}`}>
@@ -48,33 +43,50 @@ const Header = () => {
 
           {/* Navigation */}
           <nav className={`bb-nav ${open ? "open" : ""}`}>
-            <span
+            <Link
+              to="/"
               className={`bb-nav-link ${isActive("/") ? "active" : ""}`}
-              onClick={() => handleNav("/")}
+              onClick={() => setOpen(false)}
             >
               Home
-            </span>
+            </Link>
 
-            <span
+            <Link
+              to="/about"
               className={`bb-nav-link ${isActive("/about") ? "active" : ""}`}
-              onClick={() => handleNav("/about")}
+              onClick={() => setOpen(false)}
             >
               About Us
-            </span>
+            </Link>
 
-            <span
+            <Link
+              to="/product"
               className={`bb-nav-link ${isActive("/product") ? "active" : ""}`}
-              onClick={() => handleNav("/product")}
+              onClick={() => setOpen(false)}
             >
               Product
-            </span>
+            </Link>
 
-            <span
+            <Link
+              to="/contact"
               className={`bb-nav-link ${isActive("/contact") ? "active" : ""}`}
-              onClick={() => handleNav("/contact")}
+              onClick={(e) => {
+                e.preventDefault();
+
+                const footer = document.getElementById("footer");
+
+                if (footer) {
+                  footer.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                  });
+                }
+
+                setOpen(false);
+              }}
             >
               Contact Us
-            </span>
+            </Link>
           </nav>
         </div>
       </div>
